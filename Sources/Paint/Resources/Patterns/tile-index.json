@@ -1,0 +1,429 @@
+{
+  "version": 1,
+  "source": "tile-catalog.rhoe-v2.json",
+  "status": "candidate",
+  "entries": [
+    {
+      "id": "TIL-0001",
+      "key": "dots.fine",
+      "family": "dots",
+      "label": "Fine dots",
+      "tier": "expanded"
+    },
+    {
+      "id": "TIL-0002",
+      "key": "dots.bold",
+      "family": "dots",
+      "label": "Bold dots",
+      "tier": "expanded"
+    },
+    {
+      "id": "TIL-0003",
+      "key": "dots.offset",
+      "family": "dots",
+      "label": "Offset dots",
+      "tier": "expanded"
+    },
+    {
+      "id": "TIL-0004",
+      "key": "dots.cluster",
+      "family": "dots",
+      "label": "Four-dot cluster",
+      "tier": "expanded"
+    },
+    {
+      "id": "TIL-0005",
+      "key": "stripes.horizontal",
+      "family": "stripes",
+      "label": "Horizontal stripes",
+      "tier": "expanded"
+    },
+    {
+      "id": "TIL-0006",
+      "key": "stripes.vertical",
+      "family": "stripes",
+      "label": "Vertical stripes",
+      "tier": "expanded"
+    },
+    {
+      "id": "TIL-0007",
+      "key": "stripes.diagonal",
+      "family": "stripes",
+      "label": "Diagonal stripes",
+      "tier": "expanded"
+    },
+    {
+      "id": "TIL-0008",
+      "key": "stripes.pinstripe",
+      "family": "stripes",
+      "label": "Paired pinstripes",
+      "tier": "expanded"
+    },
+    {
+      "id": "TIL-0009",
+      "key": "grids.square",
+      "family": "grids",
+      "label": "Square grid",
+      "tier": "expanded"
+    },
+    {
+      "id": "TIL-0010",
+      "key": "grids.dotted",
+      "family": "grids",
+      "label": "Dotted grid",
+      "tier": "expanded"
+    },
+    {
+      "id": "TIL-0011",
+      "key": "grids.diagonal",
+      "family": "grids",
+      "label": "Diagonal lattice",
+      "tier": "expanded"
+    },
+    {
+      "id": "TIL-0012",
+      "key": "grids.crosses",
+      "family": "grids",
+      "label": "Cross grid",
+      "tier": "expanded"
+    },
+    {
+      "id": "TIL-0013",
+      "key": "checks.classic",
+      "family": "checks",
+      "label": "Classic checker",
+      "tier": "expanded"
+    },
+    {
+      "id": "TIL-0014",
+      "key": "checks.gingham",
+      "family": "checks",
+      "label": "Four-channel gingham",
+      "tier": "expanded"
+    },
+    {
+      "id": "TIL-0015",
+      "key": "checks.diamonds",
+      "family": "checks",
+      "label": "Diamond checker",
+      "tier": "expanded"
+    },
+    {
+      "id": "TIL-0016",
+      "key": "checks.steps",
+      "family": "checks",
+      "label": "Stepped checker",
+      "tier": "expanded"
+    },
+    {
+      "id": "TIL-0017",
+      "key": "weaves.basket",
+      "family": "weaves",
+      "label": "Basket weave",
+      "tier": "expanded"
+    },
+    {
+      "id": "TIL-0018",
+      "key": "weaves.twill",
+      "family": "weaves",
+      "label": "Diagonal twill",
+      "tier": "expanded"
+    },
+    {
+      "id": "TIL-0019",
+      "key": "weaves.plaid",
+      "family": "weaves",
+      "label": "Broad plaid",
+      "tier": "expanded"
+    },
+    {
+      "id": "TIL-0020",
+      "key": "weaves.chevron",
+      "family": "weaves",
+      "label": "Woven chevron",
+      "tier": "expanded"
+    },
+    {
+      "id": "TIL-0021",
+      "key": "masonry.brick",
+      "family": "masonry",
+      "label": "Running brick",
+      "tier": "expanded"
+    },
+    {
+      "id": "TIL-0022",
+      "key": "masonry.stacked",
+      "family": "masonry",
+      "label": "Stacked blocks",
+      "tier": "expanded"
+    },
+    {
+      "id": "TIL-0023",
+      "key": "masonry.ashlar",
+      "family": "masonry",
+      "label": "Varied blocks",
+      "tier": "expanded"
+    },
+    {
+      "id": "TIL-0024",
+      "key": "masonry.hexBlocks",
+      "family": "masonry",
+      "label": "Hexagonal blocks",
+      "tier": "expanded"
+    },
+    {
+      "id": "TIL-0025",
+      "key": "curves.wave",
+      "family": "curves",
+      "label": "Wave bands",
+      "tier": "expanded"
+    },
+    {
+      "id": "TIL-0026",
+      "key": "curves.scales",
+      "family": "curves",
+      "label": "Overlapping scales",
+      "tier": "expanded"
+    },
+    {
+      "id": "TIL-0027",
+      "key": "curves.arcs",
+      "family": "curves",
+      "label": "Nested arcs",
+      "tier": "expanded"
+    },
+    {
+      "id": "TIL-0028",
+      "key": "curves.rings",
+      "family": "curves",
+      "label": "Circular rings",
+      "tier": "expanded"
+    },
+    {
+      "id": "TIL-0029",
+      "key": "geometry.truchet",
+      "family": "geometry",
+      "label": "Paired quarter turns",
+      "tier": "expanded"
+    },
+    {
+      "id": "TIL-0030",
+      "key": "geometry.rosette",
+      "family": "geometry",
+      "label": "Four-petal rosette",
+      "tier": "expanded"
+    },
+    {
+      "id": "TIL-0031",
+      "key": "geometry.octagons",
+      "family": "geometry",
+      "label": "Octagonal rings",
+      "tier": "expanded"
+    },
+    {
+      "id": "TIL-0032",
+      "key": "geometry.confetti",
+      "family": "geometry",
+      "label": "Geometric confetti",
+      "tier": "expanded"
+    },
+    {
+      "id": "TIL-0033",
+      "key": "tessellation.hexagon",
+      "family": "tessellation",
+      "label": "Regular hexagonal tessellation",
+      "tier": "backbone"
+    },
+    {
+      "id": "TIL-0034",
+      "key": "tessellation.triangle",
+      "family": "tessellation",
+      "label": "Equilateral triangular tessellation",
+      "tier": "backbone"
+    },
+    {
+      "id": "TIL-0035",
+      "key": "tessellation.rhombus",
+      "family": "tessellation",
+      "label": "Three-direction rhombille",
+      "tier": "backbone"
+    },
+    {
+      "id": "TIL-0036",
+      "key": "tessellation.octagonSquare",
+      "family": "tessellation",
+      "label": "Octagons and square fillers",
+      "tier": "backbone"
+    },
+    {
+      "id": "TIL-0037",
+      "key": "tessellation.hexagonTriangle",
+      "family": "tessellation",
+      "label": "Hexagons and triangle fillers",
+      "tier": "backbone"
+    },
+    {
+      "id": "TIL-0038",
+      "key": "tessellation.dodecagonTriangle",
+      "family": "tessellation",
+      "label": "Dodecagons and triangle fillers",
+      "tier": "backbone"
+    },
+    {
+      "id": "TIL-0039",
+      "key": "mosaic.herringbone",
+      "family": "mosaic",
+      "label": "Rectangular herringbone bond",
+      "tier": "backbone"
+    },
+    {
+      "id": "TIL-0040",
+      "key": "mosaic.basketBond",
+      "family": "mosaic",
+      "label": "Basket-bond mosaic",
+      "tier": "backbone"
+    },
+    {
+      "id": "TIL-0041",
+      "key": "mosaic.windmill",
+      "family": "mosaic",
+      "label": "Windmill mosaic",
+      "tier": "expanded"
+    },
+    {
+      "id": "TIL-0042",
+      "key": "mosaic.zigzag",
+      "family": "mosaic",
+      "label": "Stepped diagonal mosaic",
+      "tier": "expanded"
+    },
+    {
+      "id": "TIL-0043",
+      "key": "rosette.eightPoint",
+      "family": "rosette",
+      "label": "Eight-point star medallions",
+      "tier": "ornamental_focus"
+    },
+    {
+      "id": "TIL-0044",
+      "key": "rosette.starCross",
+      "family": "rosette",
+      "label": "Star on contrasting ground",
+      "tier": "expanded"
+    },
+    {
+      "id": "TIL-0045",
+      "key": "rosette.twelvePoint",
+      "family": "rosette",
+      "label": "Twelve-point medallions",
+      "tier": "ornamental_focus"
+    },
+    {
+      "id": "TIL-0046",
+      "key": "rosette.hexFlower",
+      "family": "rosette",
+      "label": "Six-petal flower field",
+      "tier": "expanded"
+    },
+    {
+      "id": "TIL-0047",
+      "key": "interlace.squareKnot",
+      "family": "interlace",
+      "label": "Alternating square interlace",
+      "tier": "ornamental_focus"
+    },
+    {
+      "id": "TIL-0048",
+      "key": "interlace.diamondChain",
+      "family": "interlace",
+      "label": "Diamond-chain interlace",
+      "tier": "expanded"
+    },
+    {
+      "id": "TIL-0049",
+      "key": "interlace.hexWeave",
+      "family": "interlace",
+      "label": "Three-direction weave",
+      "tier": "expanded"
+    },
+    {
+      "id": "TIL-0050",
+      "key": "interlace.starLattice",
+      "family": "interlace",
+      "label": "Eight-direction star lattice",
+      "tier": "expanded"
+    },
+    {
+      "id": "TIL-0051",
+      "key": "truchet.rounded",
+      "family": "truchet",
+      "label": "Continuous paired quarter turns",
+      "tier": "ornamental_focus"
+    },
+    {
+      "id": "TIL-0052",
+      "key": "truchet.diagonal",
+      "family": "truchet",
+      "label": "Repeated diagonal band",
+      "tier": "expanded"
+    },
+    {
+      "id": "TIL-0053",
+      "key": "truchet.triangular",
+      "family": "truchet",
+      "label": "Opposed triangles",
+      "tier": "expanded"
+    },
+    {
+      "id": "TIL-0054",
+      "key": "truchet.loop",
+      "family": "truchet",
+      "label": "Four quarter-turn loop field",
+      "tier": "expanded"
+    },
+    {
+      "id": "TIL-0055",
+      "key": "frieze.stepMeander",
+      "family": "frieze",
+      "label": "Stepped meander motif",
+      "tier": "expanded"
+    },
+    {
+      "id": "TIL-0056",
+      "key": "frieze.braided",
+      "family": "frieze",
+      "label": "Paired wave braid",
+      "tier": "expanded"
+    },
+    {
+      "id": "TIL-0057",
+      "key": "frieze.palmette",
+      "family": "frieze",
+      "label": "Geometric palmette frieze",
+      "tier": "ornamental_focus"
+    },
+    {
+      "id": "TIL-0058",
+      "key": "frieze.waveFrieze",
+      "family": "frieze",
+      "label": "Nested wave frieze",
+      "tier": "expanded"
+    }
+  ],
+  "accessibilityCandidateIDs": [
+    "TIL-0002",
+    "TIL-0005",
+    "TIL-0006",
+    "TIL-0007",
+    "TIL-0009",
+    "TIL-0011",
+    "TIL-0013",
+    "TIL-0020"
+  ],
+  "channels": [
+    "background",
+    "primary",
+    "secondary",
+    "tertiary"
+  ]
+}

@@ -1,0 +1,9 @@
+Swift-Color
+
+Colour constants (white points, sRGB and Display P3 primaries, sRGB transfer
+function, OKLab matrices) follow W3C CSS Color Module Level 4,
+https://www.w3.org/TR/css-color-4/. The Bradford matrix follows ICC Technical
+Note 02-2003. OKLab is by Björn Ottosson, https://bottosson.github.io/posts/oklab/.
+
+Tile patterns: original generated geometry from the owner's RHOE-Graphics
+repository, carried over via Swift-Graphics-Design; no third-party artwork.
