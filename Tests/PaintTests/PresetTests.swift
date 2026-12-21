@@ -69,8 +69,11 @@ func rgba(_ c: RGBColor) -> [Double] { [c.red, c.green, c.blue, c.alpha] }
                 #expect(rgba(g.sample(at: Double(i) / 100)) == expected, "\(g.id) at \(i)%")
             }
             let frame = PaintFrame(x: 10, y: 20, width: 300, height: 120)
+            // Radial and angular positions go through hypot and atan2, whose last bit differs
+            // between libm implementations (glibc made the fixture; Darwin differs by 1 ulp).
             for row in ref["spatial"] as! [[Double]] {
-                #expect(rgba(g.color(atX: row[0], y: row[1], in: frame)) == Array(row[2...]), "\(g.id) at \(row[0]),\(row[1])")
+                let found = rgba(g.color(atX: row[0], y: row[1], in: frame))
+                #expect(zip(found, row[2...]).allSatisfy { abs($0 - $1) <= 1e-12 }, "\(g.id) at \(row[0]),\(row[1])")
             }
         }
     }

@@ -29,9 +29,12 @@
 ## Equivalence with Swift-Graphics-Design
 
 `PresetTests` and `TileSamplingTests` compare with values from the donor code
-(see [Catalogue.md](Catalogue.md#reference-fixtures)). Tolerance: **none**.
-The same formulas run in the same order, and every compared `Double` is
-bit-identical: 12 × 101 ramp samples, 12 × 35 spatial samples, 4 × 441 mesh
+(see [Catalogue.md](Catalogue.md#reference-fixtures)). Tolerance: **none**,
+except 1e-12 for the spatial gradient samples: radial and angular positions go
+through `hypot` and `atan2`, whose last bit differs between libm
+implementations (the fixture was made with glibc; Darwin differs by one ulp).
+The same formulas run in the same order, and on Linux every compared `Double`
+is bit-identical: 12 × 101 ramp samples, 12 × 35 spatial samples, 4 × 441 mesh
 preview samples, 4 seeded meshes, and 58 × 4 × 200 = 46,400 tile samples
 through `TileFill.fromCellPhase`. `ColorGradient` (ColorKit) agrees with the
 preset sampler within 1e-9 after its XYZ round trip.
