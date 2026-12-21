@@ -36,7 +36,7 @@ extension GradientPreset {
     }
 }
 
-extension RGBColor {
+extension ColorKit.RGBColor {
     var swiftUIColor: SwiftUI.Color {
         SwiftUI.Color(.sRGB, red: red, green: green, blue: blue, opacity: alpha)
     }
