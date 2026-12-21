@@ -1,0 +1,135 @@
+{
+  "version": 1,
+  "status": "candidate-not-color-vision-qualified",
+  "palettes": {
+    "categorical.editorial": {
+      "kind": "categorical",
+      "members": [
+        "color.ramp.blue.600",
+        "color.ramp.orange.600",
+        "color.ramp.teal.600",
+        "color.ramp.violet.600",
+        "color.ramp.rose.600",
+        "color.ramp.slate.600",
+        "color.ramp.amber.700",
+        "color.ramp.green.700"
+      ],
+      "overflow": "error"
+    },
+    "categorical.muted": {
+      "kind": "categorical",
+      "members": [
+        "color.ramp.blue.400",
+        "color.ramp.orange.400",
+        "color.ramp.teal.400",
+        "color.ramp.violet.400",
+        "color.ramp.rose.400",
+        "color.ramp.slate.400"
+      ],
+      "overflow": "error"
+    },
+    "sequential.blue": {
+      "kind": "sequential",
+      "members": [
+        "color.ramp.blue.100",
+        "color.ramp.blue.300",
+        "color.ramp.blue.500",
+        "color.ramp.blue.700",
+        "color.ramp.blue.900"
+      ],
+      "direction": "light-to-dark"
+    },
+    "sequential.teal": {
+      "kind": "sequential",
+      "members": [
+        "color.ramp.teal.100",
+        "color.ramp.teal.300",
+        "color.ramp.teal.500",
+        "color.ramp.teal.700",
+        "color.ramp.teal.900"
+      ],
+      "direction": "light-to-dark"
+    },
+    "diverging.blue-orange": {
+      "kind": "diverging",
+      "members": [
+        "color.ramp.blue.800",
+        "color.ramp.blue.600",
+        "color.ramp.blue.300",
+        "color.named.white",
+        "color.ramp.orange.300",
+        "color.ramp.orange.600",
+        "color.ramp.orange.800"
+      ],
+      "centerIndex": 3
+    },
+    "diverging.violet-green": {
+      "kind": "diverging",
+      "members": [
+        "color.ramp.violet.800",
+        "color.ramp.violet.600",
+        "color.ramp.violet.300",
+        "color.named.white",
+        "color.ramp.green.300",
+        "color.ramp.green.600",
+        "color.ramp.green.800"
+      ],
+      "centerIndex": 3
+    },
+    "monochrome.gray": {
+      "kind": "sequential",
+      "members": [
+        "color.ramp.gray.100",
+        "color.ramp.gray.300",
+        "color.ramp.gray.500",
+        "color.ramp.gray.700",
+        "color.ramp.gray.900"
+      ],
+      "direction": "light-to-dark"
+    },
+    "cyclic.hue": {
+      "kind": "cyclic",
+      "members": [
+        "color.ramp.red.500",
+        "color.ramp.orange.500",
+        "color.ramp.amber.500",
+        "color.ramp.lime.500",
+        "color.ramp.green.500",
+        "color.ramp.teal.500",
+        "color.ramp.cyan.500",
+        "color.ramp.blue.500",
+        "color.ramp.indigo.500",
+        "color.ramp.violet.500",
+        "color.ramp.magenta.500",
+        "color.ramp.rose.500"
+      ],
+      "wrap": true
+    },
+    "decorative.rainbow": {
+      "kind": "decorative",
+      "members": [
+        "color.ramp.red.500",
+        "color.ramp.orange.500",
+        "color.ramp.yellow.500",
+        "color.ramp.green.500",
+        "color.ramp.cyan.500",
+        "color.ramp.blue.500",
+        "color.ramp.violet.500"
+      ],
+      "quantitativeDefault": false
+    },
+    "cartography.political": {
+      "kind": "qualitative-adjacency",
+      "members": [
+        "color.ramp.blue.200",
+        "color.ramp.amber.200",
+        "color.ramp.green.200",
+        "color.ramp.rose.200",
+        "color.ramp.violet.200",
+        "color.ramp.teal.200"
+      ],
+      "overflow": "error",
+      "adjacencyAlgorithm": "projection-owned"
+    }
+  }
+}

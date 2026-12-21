@@ -21,7 +21,7 @@ import Testing
     }
 
     @Test func catalogBytesMatchTheRhoeSource() throws {
-        let url = try #require(Bundle.module.url(forResource: "tile-catalog.rhoe-v2", withExtension: "json",
+        let url = try #require(PaintResources.bundle.url(forResource: "tile-catalog.rhoe-v2", withExtension: "json",
                                                  subdirectory: "Patterns"))
         // Same size as resources/tiles/catalog.candidate.v2.json in RHOE-Graphics (sha256 ac2f0f4f…).
         #expect(try Data(contentsOf: url).count == 193_696)

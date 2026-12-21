@@ -7,3 +7,8 @@ Note 02-2003. OKLab is by Björn Ottosson, https://bottosson.github.io/posts/okl
 
 Tile patterns: original generated geometry from the owner's RHOE-Graphics
 repository, carried over via Swift-Graphics-Design; no third-party artwork.
+
+Foundation colours, palettes, gradient and mesh presets: from the owner's
+Swift-Graphics-Design repository (revision f37d137, Apache-2.0), see
+Docs/Catalogue.md. Named colours follow the CSS Color Module Level 4 keyword
+list.
