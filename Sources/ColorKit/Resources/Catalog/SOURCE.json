@@ -1,0 +1,24 @@
+{
+  "repository": "https://github.com/ThorFuchs/Swift-Graphics-Design",
+  "revision": "f37d13760d7980f4716add0dc89656b4e5244676",
+  "directory": "Sources/GraphicsDesign/Resources",
+  "inputs": {
+    "foundation.tokens.json": "99e74b4ab692b0eec9507e01972fd7c878f9db9f17743753f597572471aa1970",
+    "palettes.json": "11916a47f35b503350fe7190f0c829bcae2c8e7d418afffd65d73ffa3c42ccef",
+    "gradients.tokens.json": "feb22e2d524b0c634a84d9b5fe9355a53b466625362330887ff7d4afdf594889",
+    "paint-presets.json": "853ebd048d98afaf736ab354445d9d1e96fc840d4260e0f897adf91cf526a9e5"
+  },
+  "outputs": {
+    "Sources/ColorKit/Resources/Catalog/foundation-colors.tokens.json": "b16bce11a305044c4cbca6f4928aba0627791aee5e65a56b48f82caee04b6514",
+    "Sources/ColorKit/Resources/Catalog/palettes.json": "11916a47f35b503350fe7190f0c829bcae2c8e7d418afffd65d73ffa3c42ccef",
+    "Sources/Paint/Resources/Presets/gradients.tokens.json": "feb22e2d524b0c634a84d9b5fe9355a53b466625362330887ff7d4afdf594889",
+    "Sources/Paint/Resources/Presets/paint-presets.json": "d23e604a37ea02165f97a22334c4c18acdb0e0958ec982e5a738e6d7cc9cdb2e"
+  },
+  "transform": {
+    "foundation-colors.tokens.json": "color.named and color.ramp of foundation.tokens.json, order kept",
+    "palettes.json": "verbatim",
+    "gradients.tokens.json": "verbatim",
+    "paint-presets.json": "paint-presets.json without drawingStyles (style layer)"
+  },
+  "license": "Apache-2.0, same owner as the donor"
+}

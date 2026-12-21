@@ -17,7 +17,7 @@ jobs:
   apple:
     name: Apple platforms / Xcode 27.2
     runs-on: xcode-27
-    timeout-minutes: 30
+    timeout-minutes: 40
     env:
       DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
     steps:
@@ -38,11 +38,16 @@ jobs:
           xcodebuild build -scheme Swift-Color-Package
           -destination 'generic/platform=visionOS Simulator'
           CODE_SIGNING_ALLOWED=NO
+      - name: Clients (ColorKit, Paint, Swift-Styles foundation)
+        run: |
+          swift run --package-path Clients/1-ColorKit colorkit-consumer
+          swift run -c release --package-path Clients/2-Paint paint-consumer "$RUNNER_TEMP/paint"
+          swift test --package-path Clients/3-StylesFoundation
 
   linux:
     name: Linux / Swift 6.4
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     container: swift:6.4
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -50,3 +55,46 @@ jobs:
           persist-credentials: false
       - name: Test
         run: swift test
+      - name: ColorKit client
+        run: swift run --package-path Clients/1-ColorKit colorkit-consumer
+      - name: Swift-Styles foundation client (414 paths)
+        run: swift test --package-path Clients/3-StylesFoundation
+
+  render:
+    name: Render check / Chromium
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    container: swift:6.4
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Write SVG, CSS and sampler rasters
+        run: swift run -c release --package-path Clients/2-Paint paint-consumer "$RUNNER_TEMP/paint"
+      - name: Install Node and Playwright 1.66.1
+        run: |
+          apt-get update -q && apt-get install -yq nodejs npm
+          mkdir -p "$RUNNER_TEMP/node" && cd "$RUNNER_TEMP/node"
+          npm install --no-save playwright@1.66.1
+          npx playwright install --with-deps chromium
+      - name: Compare in Chromium
+        run: NODE_PATH="$RUNNER_TEMP/node/node_modules" node Scripts/render-check.cjs "$RUNNER_TEMP/paint/render-check"
+
+  drift:
+    name: Catalogue drift against Swift-Graphics-Design
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Fetch the pinned donor files
+        run: |
+          rev=$(python3 -c 'import json; print(json.load(open("Sources/ColorKit/Resources/Catalog/SOURCE.json"))["revision"])')
+          mkdir -p "$RUNNER_TEMP/donor"
+          for f in foundation.tokens.json palettes.json gradients.tokens.json paint-presets.json; do
+            curl -fsSL -o "$RUNNER_TEMP/donor/$f" \
+              "https://raw.githubusercontent.com/ThorFuchs/Swift-Graphics-Design/$rev/Sources/GraphicsDesign/Resources/$f"
+          done
+      - name: Regenerate and compare
+        run: python3 Scripts/import-foundation-colors.py --donor-dir "$RUNNER_TEMP/donor" --check

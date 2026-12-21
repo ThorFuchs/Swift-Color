@@ -1,0 +1,454 @@
+{
+  "version": 1,
+  "status": "candidate",
+  "gradientTokenDocument": "gradients.tokens.json",
+  "gradientPresets": {
+    "ocean": {
+      "stops": "gradient.ocean",
+      "kind": "linear",
+      "geometry": {
+        "start": [
+          0,
+          0
+        ],
+        "end": [
+          1,
+          1
+        ]
+      },
+      "spread": "pad",
+      "interpolation": "srgb-premultiplied",
+      "usage": "decorative"
+    },
+    "sunset": {
+      "stops": "gradient.sunset",
+      "kind": "linear",
+      "geometry": {
+        "start": [
+          0,
+          0
+        ],
+        "end": [
+          1,
+          1
+        ]
+      },
+      "spread": "pad",
+      "interpolation": "srgb-premultiplied",
+      "usage": "decorative"
+    },
+    "aurora": {
+      "stops": "gradient.aurora",
+      "kind": "linear",
+      "geometry": {
+        "start": [
+          0,
+          0
+        ],
+        "end": [
+          1,
+          1
+        ]
+      },
+      "spread": "pad",
+      "interpolation": "srgb-premultiplied",
+      "usage": "decorative"
+    },
+    "forest": {
+      "stops": "gradient.forest",
+      "kind": "linear",
+      "geometry": {
+        "start": [
+          0,
+          0
+        ],
+        "end": [
+          1,
+          1
+        ]
+      },
+      "spread": "pad",
+      "interpolation": "srgb-premultiplied",
+      "usage": "decorative"
+    },
+    "dawn": {
+      "stops": "gradient.dawn",
+      "kind": "linear",
+      "geometry": {
+        "start": [
+          0,
+          0
+        ],
+        "end": [
+          1,
+          1
+        ]
+      },
+      "spread": "pad",
+      "interpolation": "srgb-premultiplied",
+      "usage": "decorative"
+    },
+    "midnight": {
+      "stops": "gradient.midnight",
+      "kind": "linear",
+      "geometry": {
+        "start": [
+          0,
+          0
+        ],
+        "end": [
+          1,
+          1
+        ]
+      },
+      "spread": "pad",
+      "interpolation": "srgb-premultiplied",
+      "usage": "decorative"
+    },
+    "graphite": {
+      "stops": "gradient.graphite",
+      "kind": "linear",
+      "geometry": {
+        "start": [
+          0,
+          0
+        ],
+        "end": [
+          1,
+          1
+        ]
+      },
+      "spread": "pad",
+      "interpolation": "srgb-premultiplied",
+      "usage": "decorative"
+    },
+    "orchid": {
+      "stops": "gradient.orchid",
+      "kind": "linear",
+      "geometry": {
+        "start": [
+          0,
+          0
+        ],
+        "end": [
+          1,
+          1
+        ]
+      },
+      "spread": "pad",
+      "interpolation": "srgb-premultiplied",
+      "usage": "decorative"
+    },
+    "copper": {
+      "stops": "gradient.copper",
+      "kind": "linear",
+      "geometry": {
+        "start": [
+          0,
+          0
+        ],
+        "end": [
+          1,
+          1
+        ]
+      },
+      "spread": "pad",
+      "interpolation": "srgb-premultiplied",
+      "usage": "decorative"
+    },
+    "ice": {
+      "stops": "gradient.ice",
+      "kind": "radial",
+      "geometry": {
+        "center": [
+          0.5,
+          0.5
+        ],
+        "startRadius": 0,
+        "endRadius": 0.5
+      },
+      "spread": "pad",
+      "interpolation": "srgb-premultiplied",
+      "usage": "decorative"
+    },
+    "ember": {
+      "stops": "gradient.ember",
+      "kind": "linear",
+      "geometry": {
+        "start": [
+          0,
+          0
+        ],
+        "end": [
+          1,
+          1
+        ]
+      },
+      "spread": "pad",
+      "interpolation": "srgb-premultiplied",
+      "usage": "decorative"
+    },
+    "spectrum": {
+      "stops": "gradient.spectrum",
+      "kind": "angular",
+      "geometry": {
+        "center": [
+          0.5,
+          0.5
+        ],
+        "startDegrees": 0,
+        "endDegrees": 360
+      },
+      "spread": "pad",
+      "interpolation": "srgb-premultiplied",
+      "usage": "decorative"
+    }
+  },
+  "meshPresets": {
+    "aurora": {
+      "kind": "mesh",
+      "width": 3,
+      "height": 3,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0.5,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0.5
+        ],
+        [
+          0.58,
+          0.42
+        ],
+        [
+          1,
+          0.5
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0.5,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "colors": [
+        "color.ramp.indigo.900",
+        "color.ramp.blue.600",
+        "color.ramp.teal.400",
+        "color.ramp.violet.700",
+        "color.ramp.cyan.300",
+        "color.ramp.lime.200",
+        "color.ramp.blue.900",
+        "color.ramp.teal.500",
+        "color.ramp.green.300"
+      ],
+      "background": "color.semantic.paper",
+      "smoothsColors": true,
+      "interpolation": "renderer-profile-pending",
+      "usage": "decorative"
+    },
+    "sorbet": {
+      "kind": "mesh",
+      "width": 3,
+      "height": 3,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0.5,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0.5
+        ],
+        [
+          0.44,
+          0.55
+        ],
+        [
+          1,
+          0.5
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0.5,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "colors": [
+        "color.ramp.rose.200",
+        "color.ramp.amber.200",
+        "color.ramp.orange.300",
+        "color.ramp.magenta.300",
+        "color.ramp.rose.100",
+        "color.ramp.yellow.200",
+        "color.ramp.violet.300",
+        "color.ramp.blue.200",
+        "color.ramp.teal.200"
+      ],
+      "background": "color.semantic.paper",
+      "smoothsColors": true,
+      "interpolation": "renderer-profile-pending",
+      "usage": "decorative"
+    },
+    "lagoon": {
+      "kind": "mesh",
+      "width": 3,
+      "height": 3,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0.5,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0.5
+        ],
+        [
+          0.55,
+          0.53
+        ],
+        [
+          1,
+          0.5
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0.5,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "colors": [
+        "color.ramp.blue.900",
+        "color.ramp.cyan.500",
+        "color.ramp.teal.300",
+        "color.ramp.indigo.600",
+        "color.ramp.teal.200",
+        "color.ramp.cyan.200",
+        "color.ramp.slate.900",
+        "color.ramp.blue.500",
+        "color.ramp.green.300"
+      ],
+      "background": "color.semantic.paper",
+      "smoothsColors": true,
+      "interpolation": "renderer-profile-pending",
+      "usage": "decorative"
+    },
+    "seeded-studio": {
+      "kind": "mesh",
+      "width": 3,
+      "height": 3,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0.5,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0.5
+        ],
+        [
+          0.421768034,
+          0.439157625
+        ],
+        [
+          1,
+          0.5
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0.5,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "colors": [
+        "color.ramp.blue.400",
+        "color.ramp.blue.400",
+        "color.ramp.violet.600",
+        "color.ramp.rose.400",
+        "color.ramp.violet.600",
+        "color.ramp.rose.400",
+        "color.ramp.amber.200",
+        "color.ramp.blue.400",
+        "color.ramp.teal.300"
+      ],
+      "background": "color.semantic.paper",
+      "smoothsColors": true,
+      "interpolation": "renderer-profile-pending",
+      "usage": "decorative",
+      "generation": {
+        "algorithm": "xorshift32-v1",
+        "seed": 1729,
+        "centerJitter": 0.1,
+        "palette": [
+          "color.ramp.violet.600",
+          "color.ramp.blue.400",
+          "color.ramp.teal.300",
+          "color.ramp.rose.400",
+          "color.ramp.amber.200"
+        ],
+        "materialized": true
+      }
+    }
+  }
+}

@@ -2,17 +2,16 @@
 // SPDX-License-Identifier: Apache-2.0
 import PackageDescription
 
-// Swift-Color holds the colour logic of the Swift diagram family.
+// Swift-Color is the colour library of the Swift platform.
 //
-// - `ColorKit`: colour spaces and conversion, palettes, semantic colour logic
-//   and the colour tables.
-// - `Paint`: everything a shape can be filled with beyond one colour:
-//   gradients and fill patterns (SVG). It builds on ColorKit.
+// - `ColorKit`: colour spaces and conversion, gamut mapping, generation and
+//   metrics, the foundation colour catalogue (DTCG 2025.10) and the palettes.
+// - `Paint`: everything a shape is filled with beyond one colour: gradient and
+//   mesh presets, tile patterns, a portable sampler and SVG/CSS/SwiftUI/raster
+//   adapters. It builds on ColorKit.
 //
-// Colour specimens (colour wheels, swatches) are an engine of their own in
-// Swift-Color-Graphics, which depends on this package.
-//
-//   Swift-Color → Swift-DesignTokens → Swift-DiagramKit → engines → Swift-Diagrams
+// It depends on nothing. Semantic roles, modes and token resolution live in
+// Swift-Styles; colour specimens in Swift-Color-Graphics.
 let package = Package(
     name: "Swift-Color",
     platforms: [.macOS(.v15), .iOS(.v18), .visionOS(.v2)],
@@ -21,10 +20,10 @@ let package = Package(
         .library(name: "Paint", targets: ["Paint"]),
     ],
     targets: [
-        .target(name: "ColorKit"),
-        .target(name: "Paint", dependencies: ["ColorKit"], resources: [.copy("Resources/Patterns")]),
+        .target(name: "ColorKit", resources: [.copy("Resources/Catalog")]),
+        .target(name: "Paint", dependencies: ["ColorKit"], resources: [.copy("Resources/Patterns"), .copy("Resources/Presets")]),
         .testTarget(name: "ColorKitTests", dependencies: ["ColorKit"]),
-        .testTarget(name: "PaintTests", dependencies: ["Paint"]),
+        .testTarget(name: "PaintTests", dependencies: ["Paint"], resources: [.copy("Fixtures")]),
     ],
     swiftLanguageModes: [.v6]
 )
