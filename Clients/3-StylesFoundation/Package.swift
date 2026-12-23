@@ -12,8 +12,7 @@ let package = Package(
     platforms: [.macOS(.v15)],
     dependencies: [
         .package(path: "../.."),
-        .package(url: "https://github.com/ThorFuchs/Swift-Styles.git",
-                 revision: "be202009989a5ca4c8ae974e9b7f58a606ff800d"),
+        .package(url: "https://github.com/ThorFuchs/Swift-Styles.git", from: "0.1.0"),
     ],
     targets: [
         .target(name: "StylesFoundation", dependencies: [
