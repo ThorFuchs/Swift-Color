@@ -139,6 +139,9 @@ let pattern = try tiles.pattern("interlace.hexWeave")
 let fill = TileFill(pattern: pattern.id, colors: [.background: .white, .primary: .black], cellWidth: 16)
 try pattern.svgPattern(id: "fill-1", fill: fill)
 pattern.channel(atX: 10, y: 3, fill: fill)
+// One colour per category: shades of it, in the proportions of the pattern.
+let tinted = TileFill(pattern, color: RGBColor(hex: "#0088FF")!, page: RGBColor(hex: "#FFFFFF")!)
+pattern.shapes(width: tinted.cellWidth, height: tinted.cellHeight)  // for renderers without SVG
 ```
 
 - **Gradients**: 12 presets (10 linear, 1 radial, 1 angular), stops with
