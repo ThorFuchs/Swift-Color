@@ -29,7 +29,7 @@ Swift-Color ─→ Swift-Styles (DTCGResolver.foundation(colors:)) ─→ docume
 ## Install
 
 ```swift
-.package(url: "https://github.com/ThorFuchs/Swift-Color.git", from: "0.2.0"),
+.package(url: "https://github.com/ThorFuchs/Swift-Color.git", from: "0.2.1"),
 // products: "ColorKit", "Paint"
 ```
 
@@ -199,7 +199,7 @@ python3 Scripts/import-foundation-colors.py --donor ../Swift-Graphics-Design --c
 - [Docs/Rendering.md](Docs/Rendering.md): sampling rules, tolerances, render check, open gaps
 - [Docs/Migration.md](Docs/Migration.md): moving from Swift-Graphics-Design and inside Swift-Styles
 - [Docs/Audit.md](Docs/Audit.md): what existed where before 0.2.0
-- [Docs/Release.md](Docs/Release.md): 0.2.0 contents and remaining dependencies
+- [Docs/Release.md](Docs/Release.md): release contents and remaining dependencies
 
 The colour rules come from the colour specification in RHOE-Graphics (COL1
 with appendix C, Paint V1), re-implemented here.

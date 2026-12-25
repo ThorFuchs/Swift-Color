@@ -1,9 +1,17 @@
-# Release 0.2.0
+# Releases
 
 Merging a change of `VERSION` to `main` tags the release (see
 `.github/workflows/release.yml`).
 
-## Contents
+## 0.2.1
+
+- Paint: `TileFill(_:color:page:ground:cellWidth:)` gives a pattern the shades of
+  one colour on a page, and `TilePattern.shapes(width:height:)` lists the shapes
+  of one cell for renderers that draw patterns as vectors. `cellAspect` is the
+  height of a cell of width 1.
+- Additive only. Existing types, colours and tiles are unchanged.
+
+## 0.2.0
 
 - ColorKit: `ColorValue`, `ColorCatalog` (329 foundation colours, DTCG
   2025.10 read and write, diagnostics, `differences(from:)`), `PaletteCatalog`
@@ -16,14 +24,14 @@ Merging a change of `VERSION` to `main` tags the release (see
 - Clients, render check, reference fixtures, drift check, CI for Linux, macOS,
   iOS and visionOS builds.
 
-## Compatibility
+### Compatibility
 
 Additive only. Existing types and cases are unchanged; the 0.1.x tests pass
 unchanged apart from one test that now names the Paint resource bundle
 explicitly (the test target got its own fixtures). Swift-Styles `be20200`
 builds and passes its suite against this version.
 
-## Pinned versions
+### Pinned versions
 
 | What | Pin |
 |---|---|
@@ -32,7 +40,7 @@ builds and passes its suite against this version.
 | Toolchains | Swift 6.4.2 (Linux), Xcode 27.2 |
 | Render check | Playwright 1.66.1, Chromium from it |
 
-## Remaining dependencies
+### Remaining dependencies
 
 - Swift-Styles: adopt `ColorCatalog.bundledDTCGData()` as the colour source of
   `foundation(colors:)`, decide dark-mode ramp steps, optionally delegate
