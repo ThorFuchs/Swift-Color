@@ -33,6 +33,39 @@ public struct TileFill: Hashable, Sendable, Codable {
     }
 }
 
+extension TileFill {
+    /// A pattern in the shades of one colour, for a chart, a map or a diagram that has one colour per category.
+    ///
+    /// The shapes take `color`, further channels the shades between it and the ground.
+    /// - Parameters:
+    ///   - page: What the drawing stands on. The ground is a pale tint of `color` on it.
+    ///   - ground: The ground itself, in place of that tint.
+    ///   - cellWidth: Half the preview size of the pattern without a value. The height follows from ``TilePattern/cellAspect``.
+    public init(_ pattern: TilePattern, color: RGBColor, page: RGBColor, ground: RGBColor? = nil, cellWidth: Double? = nil) {
+        func mix(_ share: Double, _ base: RGBColor) -> RGBColor {
+            func part(_ a: Double, _ b: Double) -> Double { b + (a - b) * share }
+            return RGBColor(red: part(color.red, base.red), green: part(color.green, base.green), blue: part(color.blue, base.blue))
+        }
+        let ground = ground ?? mix(0.3, page), width = cellWidth ?? pattern.previewCellPoints / 2
+        let shades: [TileChannel: RGBColor] = [.background: ground, .primary: color, .secondary: mix(0.65, ground), .tertiary: mix(0.35, ground)]
+        self.init(pattern: pattern.key, colors: shades.filter { pattern.channels.contains($0.key) }.mapValues { Color($0) },
+                  cellWidth: width, cellHeight: width * pattern.cellAspect)
+    }
+}
+
+/// One shape of a cell in the user units of a ``TileFill``, for renderers without SVG.
+public struct TileShape: Hashable, Sendable {
+    /// Its geometry, y down.
+    public enum Outline: Hashable, Sendable {
+        case rectangle(x: Double, y: Double, width: Double, height: Double)
+        case ellipse(centerX: Double, centerY: Double, radiusX: Double, radiusY: Double)
+        /// Corners as x, y, x, y, …; inside by the even-odd rule.
+        case polygon([Double])
+    }
+    public let channel: TileChannel
+    public let outline: Outline
+}
+
 public enum TileSVGError: Error, Equatable, Sendable {
     case catalog(TileCatalogError)
     case invalidCell
@@ -41,6 +74,25 @@ public enum TileSVGError: Error, Equatable, Sendable {
 }
 
 extension TilePattern {
+    /// The shapes of one cell from (0, 0) to (`width`, `height`), in drawing order, above the ground.
+    ///
+    /// A shape that crosses an edge comes again at the opposite one, so a renderer clips to the cell and repeats it.
+    /// Anchor, phase and rotation of a ``TileFill`` are left to the renderer.
+    public func shapes(width: Double, height: Double) -> [TileShape] {
+        operations.flatMap { operation -> [TileShape] in
+            let b = operation.primitive.bounds
+            return (-1...1).flatMap { dy in (-1...1).map { (Double($0), Double(dy)) } }.compactMap { dx, dy in
+                guard b.2 + dx > 0, b.0 + dx < 1, b.3 + dy > 0, b.1 + dy < 1 else { return nil }
+                let outline: TileShape.Outline = switch operation.primitive {
+                case let .rectangle(x, y, w, h): .rectangle(x: (x + dx) * width, y: (y + dy) * height, width: w * width, height: h * height)
+                case let .circle(x, y, r): .ellipse(centerX: (x + dx) * width, centerY: (y + dy) * height, radiusX: r * width, radiusY: r * height)
+                case let .polygon(v): .polygon(v.indices.map { $0 % 2 == 0 ? (v[$0] + dx) * width : (v[$0] + dy) * height })
+                }
+                return TileShape(channel: operation.channel, outline: outline)
+            }
+        }
+    }
+
     /// The pattern as an SVG `<pattern>` element for a `<defs>` block,
     /// referenced as `fill="url(#id)"`.
     ///

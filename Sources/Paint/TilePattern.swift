@@ -49,6 +49,8 @@ public struct TilePattern: Hashable, Sendable, Identifiable {
     public let channels: [TileChannel]
     /// Suggested preview cell size in points (historical, not a rule).
     public let previewCellPoints: Double
+    /// The height of a cell of width 1. Most cells are square; in another ratio than this one, hexagons are not regular.
+    public let cellAspect: Double
     public let operations: [TileOperation]
     /// One of the eight patterns proposed for accessible category fills
     /// (still to be checked at final print size).
@@ -115,9 +117,11 @@ public struct TileCatalog: Sendable {
                 guard let i = names.firstIndex(of: name) else { throw TileCatalogError.invalidResource(r.id) }
                 return TileChannel(rawValue: i)!
             }
+            let size = r.previewCellPoints
+            guard size.count == 2, size.allSatisfy({ $0.isFinite && $0 > 0 }) else { throw TileCatalogError.invalidResource(r.id) }
             // The index may carry a clarified display label.
             return TilePattern(id: r.id, key: r.key, family: r.family, label: entry.label, tags: r.tags,
-                               channels: channels, previewCellPoints: r.previewCellPoints.first ?? 16,
+                               channels: channels, previewCellPoints: size[0], cellAspect: size[1] / size[0],
                                operations: ops, isAccessibilityCandidate: accessible.contains(r.id))
         }
     }
