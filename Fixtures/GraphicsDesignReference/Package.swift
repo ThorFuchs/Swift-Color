@@ -2,23 +2,21 @@
 // SPDX-License-Identifier: Apache-2.0
 //
 // Regenerates Tests/PaintTests/Fixtures/graphics-design-reference.json by running the donor
-// implementation (Swift-Graphics-Design at the pinned revision) itself. Not part of the package
-// graph of Swift-Color; run it only to refresh the fixture:
+// implementation itself. Not part of the package graph of Swift-Color:
 //
 //   swift run --package-path Fixtures/GraphicsDesignReference generate-reference \
 //       > Tests/PaintTests/Fixtures/graphics-design-reference.json
+//
+// Sources/GraphicsDesign is an unchanged copy of that module from Swift-Graphics-Design at
+// f37d13760d7980f4716add0dc89656b4e5244676 (see SHA256SUMS), so nothing is fetched.
 import PackageDescription
 
 let package = Package(
     name: "GraphicsDesignReference",
     platforms: [.macOS(.v15)],
-    dependencies: [
-        .package(url: "https://github.com/ThorFuchs/Swift-Graphics-Design.git",
-                 revision: "f37d13760d7980f4716add0dc89656b4e5244676"),
-    ],
     targets: [
-        .executableTarget(name: "generate-reference", dependencies: [
-            .product(name: "GraphicsDesign", package: "Swift-Graphics-Design"),
-        ]),
-    ]
+        .target(name: "GraphicsDesign", resources: [.copy("Resources")]),
+        .executableTarget(name: "generate-reference", dependencies: ["GraphicsDesign"]),
+    ],
+    swiftLanguageModes: [.v6]
 )

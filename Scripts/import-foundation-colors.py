@@ -5,20 +5,19 @@
 The bundled resources are the single source for ColorKit, Paint and the DTCG projection. This
 script only copies or reduces the donor files; it never recomputes a colour.
 
-    # write the resources from a donor checkout (any branch; the pinned revision is read with git)
-    python3 Scripts/import-foundation-colors.py --donor ../Swift-Graphics-Design
+    # write the resources
+    python3 Scripts/import-foundation-colors.py
 
     # drift check (CI): regenerate in memory, compare with the committed bytes, exit 1 on a difference
-    python3 Scripts/import-foundation-colors.py --donor-dir /tmp/donor --check
+    python3 Scripts/import-foundation-colors.py --check
 
-`--donor-dir` reads plain files (for example fetched from raw.githubusercontent.com at the pinned
-revision) instead of a git checkout. Their SHA-256 must match SOURCE.json.
+The input is the unchanged copy in Fixtures/GraphicsDesignReference. `--donor-dir` reads the four files
+from another directory. Either way their SHA-256 must be the pinned one.
 """
 import argparse
 import hashlib
 import json
 import math
-import subprocess
 import sys
 from pathlib import Path
 
@@ -26,6 +25,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DONOR_REPO = "https://github.com/ThorFuchs/Swift-Graphics-Design"
 DONOR_REVISION = "f37d13760d7980f4716add0dc89656b4e5244676"
 DONOR_DIR = "Sources/GraphicsDesign/Resources"
+DONOR_COPY = ROOT / "Fixtures/GraphicsDesignReference" / DONOR_DIR
 CATALOG = ROOT / "Sources/ColorKit/Resources/Catalog"
 PRESETS = ROOT / "Sources/Paint/Resources/Presets"
 DONOR_SHA256 = {
@@ -55,11 +55,7 @@ def dumps(value):
 
 
 def read_donor(args, name):
-    if args.donor_dir:
-        data = (Path(args.donor_dir) / name).read_bytes()
-    else:
-        data = subprocess.run(["git", "-C", args.donor, "show", f"{DONOR_REVISION}:{DONOR_DIR}/{name}"],
-                              check=True, capture_output=True).stdout
+    data = (args.donor_dir / name).read_bytes()
     digest = hashlib.sha256(data).hexdigest()
     if digest != DONOR_SHA256[name]:
         raise Diagnostic(f"{name}: sha256 {digest} is not the pinned input {DONOR_SHA256[name]}")
@@ -145,14 +141,13 @@ def outputs(args):
 
 def main():
     parser = argparse.ArgumentParser()
-    group = parser.add_mutually_exclusive_group(required=True)
-    group.add_argument("--donor", help="Swift-Graphics-Design git checkout")
-    group.add_argument("--donor-dir", help="directory with the four donor files at the pinned revision")
+    parser.add_argument("--donor-dir", type=Path, default=DONOR_COPY,
+                        help="directory with the four donor files at the pinned revision")
     parser.add_argument("--check", action="store_true", help="compare instead of writing")
     args = parser.parse_args()
     try:
         files = outputs(args)
-    except (Diagnostic, json.JSONDecodeError, subprocess.CalledProcessError) as error:
+    except (Diagnostic, json.JSONDecodeError) as error:
         print(f"error: {error}", file=sys.stderr)
         return 2
     drift = []
