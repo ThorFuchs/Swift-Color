@@ -81,20 +81,15 @@ jobs:
         run: NODE_PATH="$RUNNER_TEMP/node/node_modules" node Scripts/render-check.cjs "$RUNNER_TEMP/paint/render-check"
 
   drift:
-    name: Catalogue drift against Swift-Graphics-Design
+    name: Catalogue drift against the recorded source
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Fetch the pinned donor files
-        run: |
-          rev=$(python3 -c 'import json; print(json.load(open("Sources/ColorKit/Resources/Catalog/SOURCE.json"))["revision"])')
-          mkdir -p "$RUNNER_TEMP/donor"
-          for f in foundation.tokens.json palettes.json gradients.tokens.json paint-presets.json; do
-            curl -fsSL -o "$RUNNER_TEMP/donor/$f" \
-              "https://raw.githubusercontent.com/ThorFuchs/Swift-Graphics-Design/$rev/Sources/GraphicsDesign/Resources/$f"
-          done
+      - name: The recorded donor files are unchanged
+        run: sha256sum --check --quiet SHA256SUMS
+        working-directory: Fixtures/GraphicsDesignReference
       - name: Regenerate and compare
-        run: python3 Scripts/import-foundation-colors.py --donor-dir "$RUNNER_TEMP/donor" --check
+        run: python3 Scripts/import-foundation-colors.py --check

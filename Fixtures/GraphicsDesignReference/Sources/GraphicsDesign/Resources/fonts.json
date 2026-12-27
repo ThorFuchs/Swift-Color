@@ -1,0 +1,250 @@
+{
+  "version": 1,
+  "status": "source-pinned-candidates-not-distributed",
+  "defaultRoles": {
+    "label": "sans",
+    "heading": "sans",
+    "body": "sans",
+    "caption": "sans",
+    "editorial": "serif.neutral",
+    "code": "mono.cascadia",
+    "math": "math",
+    "sans": "sans",
+    "serif": "serif.neutral",
+    "monospace": "mono.cascadia"
+  },
+  "families": [
+    {
+      "id": "source-sans-3",
+      "alias": "sans",
+      "family": "Source Sans 3",
+      "tier": "core",
+      "admission": "candidate",
+      "sourceRevision": null,
+      "licenseRecord": null,
+      "fontFiles": [],
+      "coverage": null,
+      "fallback": null
+    },
+    {
+      "id": "noto-serif",
+      "alias": "serif.neutral",
+      "family": "Noto Serif",
+      "tier": "core",
+      "admission": "candidate",
+      "sourceRevision": null,
+      "licenseRecord": null,
+      "fontFiles": [],
+      "coverage": null,
+      "fallback": null
+    },
+    {
+      "id": "cascadia-mono",
+      "alias": "mono.cascadia",
+      "family": "Cascadia Mono",
+      "tier": "core",
+      "admission": "candidate",
+      "sourceRevision": null,
+      "licenseRecord": null,
+      "fontFiles": [],
+      "coverage": null,
+      "fallback": null
+    },
+    {
+      "id": "stix-two-math",
+      "alias": "math",
+      "family": "STIX Two Math",
+      "tier": "core",
+      "admission": "candidate",
+      "sourceRevision": null,
+      "licenseRecord": null,
+      "fontFiles": [],
+      "coverage": null,
+      "fallback": null
+    },
+    {
+      "id": "noto-sans-symbols",
+      "alias": "symbols.general",
+      "family": "Noto Sans Symbols",
+      "tier": "core",
+      "admission": "candidate",
+      "sourceRevision": null,
+      "licenseRecord": null,
+      "fontFiles": [],
+      "coverage": null,
+      "fallback": null
+    },
+    {
+      "id": "noto-sans-symbols-2",
+      "alias": "symbols.extended",
+      "family": "Noto Sans Symbols 2",
+      "tier": "core",
+      "admission": "candidate",
+      "sourceRevision": null,
+      "licenseRecord": null,
+      "fontFiles": [],
+      "coverage": null,
+      "fallback": null
+    },
+    {
+      "id": "inter",
+      "alias": "sans.interface",
+      "family": "Inter",
+      "tier": "standard",
+      "admission": "candidate",
+      "sourceRevision": null,
+      "licenseRecord": null,
+      "fontFiles": [],
+      "coverage": null,
+      "fallback": null
+    },
+    {
+      "id": "ibm-plex-sans",
+      "alias": "sans.technical",
+      "family": "IBM Plex Sans",
+      "tier": "standard",
+      "admission": "candidate",
+      "sourceRevision": null,
+      "licenseRecord": null,
+      "fontFiles": [],
+      "coverage": null,
+      "fallback": null
+    },
+    {
+      "id": "noto-sans",
+      "alias": "sans.neutral",
+      "family": "Noto Sans",
+      "tier": "standard",
+      "admission": "candidate",
+      "sourceRevision": null,
+      "licenseRecord": null,
+      "fontFiles": [],
+      "coverage": null,
+      "fallback": null
+    },
+    {
+      "id": "work-sans",
+      "alias": "sans.editorial",
+      "family": "Work Sans",
+      "tier": "standard",
+      "admission": "candidate",
+      "sourceRevision": null,
+      "licenseRecord": null,
+      "fontFiles": [],
+      "coverage": null,
+      "fallback": null
+    },
+    {
+      "id": "space-grotesk",
+      "alias": "sans.distinctive",
+      "family": "Space Grotesk",
+      "tier": "standard",
+      "admission": "candidate",
+      "sourceRevision": null,
+      "licenseRecord": null,
+      "fontFiles": [],
+      "coverage": null,
+      "fallback": null
+    },
+    {
+      "id": "archivo",
+      "alias": "sans.dense",
+      "family": "Archivo",
+      "tier": "standard",
+      "admission": "candidate",
+      "sourceRevision": null,
+      "licenseRecord": null,
+      "fontFiles": [],
+      "coverage": null,
+      "fallback": null
+    },
+    {
+      "id": "eb-garamond",
+      "alias": "serif.classical",
+      "family": "EB Garamond",
+      "tier": "standard",
+      "admission": "candidate",
+      "sourceRevision": null,
+      "licenseRecord": null,
+      "fontFiles": [],
+      "coverage": null,
+      "fallback": null
+    },
+    {
+      "id": "bitter",
+      "alias": "serif.slab",
+      "family": "Bitter",
+      "tier": "standard",
+      "admission": "candidate",
+      "sourceRevision": null,
+      "licenseRecord": null,
+      "fontFiles": [],
+      "coverage": null,
+      "fallback": null
+    },
+    {
+      "id": "playfair-display",
+      "alias": "serif.display",
+      "family": "Playfair Display",
+      "tier": "standard",
+      "admission": "candidate",
+      "sourceRevision": null,
+      "licenseRecord": null,
+      "fontFiles": [],
+      "coverage": null,
+      "fallback": null
+    },
+    {
+      "id": "ibm-plex-mono",
+      "alias": "mono.technical",
+      "family": "IBM Plex Mono",
+      "tier": "standard",
+      "admission": "candidate",
+      "sourceRevision": null,
+      "licenseRecord": null,
+      "fontFiles": [],
+      "coverage": null,
+      "fallback": null
+    },
+    {
+      "id": "roboto-condensed",
+      "alias": "display.condensed",
+      "family": "Roboto Condensed",
+      "tier": "standard",
+      "admission": "candidate",
+      "sourceRevision": null,
+      "licenseRecord": null,
+      "fontFiles": [],
+      "coverage": null,
+      "fallback": null
+    },
+    {
+      "id": "mali",
+      "alias": "hand.playful",
+      "family": "Mali",
+      "tier": "standard",
+      "admission": "candidate",
+      "sourceRevision": null,
+      "licenseRecord": null,
+      "fontFiles": [],
+      "coverage": null,
+      "fallback": null
+    }
+  ],
+  "policy": {
+    "roleAndAlias": "Family aliases are fixed; roles may vary by versioned theme. Historical serif and mono selectors are not silently redirected.",
+    "unavailableHistoricalAliases": [
+      "serif",
+      "mono",
+      "sans.modern",
+      "hand.casual"
+    ],
+    "resources": "See Design/FontSources.lock.json; no shipped font bytes or runtime admission in R0.",
+    "newAliases": [
+      "mono.cascadia",
+      "hand.playful"
+    ],
+    "defaultDistribution": "core+standard after admission; core-only optional",
+    "fallback": "none until explicit profile admission"
+  }
+}

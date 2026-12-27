@@ -190,7 +190,7 @@ swift run --package-path Clients/1-ColorKit colorkit-consumer
 swift run -c release --package-path Clients/2-Paint paint-consumer /tmp/paint
 node Scripts/render-check.cjs /tmp/paint/render-check     # needs playwright
 swift test --package-path Clients/3-StylesFoundation
-python3 Scripts/import-foundation-colors.py --donor ../Swift-Graphics-Design --check
+python3 Scripts/import-foundation-colors.py --check
 ```
 
 ## Documentation

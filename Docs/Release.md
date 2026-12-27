@@ -46,5 +46,5 @@ builds and passes its suite against this version.
   `foundation(colors:)`, decide dark-mode ramp steps, optionally delegate
   `TilePlacement.fromRhoe` to `TileFill.fromCellPhase`.
 - Swift-Graphics-Design consumers: move to the APIs in
-  [Migration.md](Migration.md); the donor files stay until they have.
+  [Migration.md](Migration.md).
 - Platform: a mesh interpolation profile and the palette colour-vision review.

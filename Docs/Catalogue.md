@@ -12,8 +12,10 @@
 | `Sources/Paint/Resources/Patterns/*` | 58 tile patterns | unchanged since 0.1.0 (RHOE-Graphics, byte-identical to the Graphics-Design copy) |
 
 Donor: [Swift-Graphics-Design at `f37d137`](https://github.com/ThorFuchs/Swift-Graphics-Design/tree/f37d13760d7980f4716add0dc89656b4e5244676/Sources/GraphicsDesign/Resources),
-same owner, Apache-2.0. The donor files stay where they are; consumers of
-Graphics-Design can move at their own pace.
+same owner, Apache-2.0. That repository is replaced and does not change any more.
+`Fixtures/GraphicsDesignReference/Sources/GraphicsDesign` keeps an unchanged copy of
+the module and its data (`SHA256SUMS`), so regeneration and checks need no other
+repository. The copy is test data and not part of a product.
 
 Not taken over, because they belong to the style layer: the ten
 `color.semantic.*` aliases, the 75 scale, font and typography tokens, the
@@ -33,26 +35,19 @@ same for the gradient tokens.
 ## Regeneration
 
 ```sh
-# from a Graphics-Design checkout (the pinned revision is read with git show)
-python3 Scripts/import-foundation-colors.py --donor ../Swift-Graphics-Design
-
-# from plain files fetched at the pinned revision
-python3 Scripts/import-foundation-colors.py --donor-dir /tmp/donor
+python3 Scripts/import-foundation-colors.py
 ```
 
 The script checks the SHA-256 of every input against `SOURCE.json`, rejects
 duplicate keys, wrong component counts, values outside 0…1, aliases to
 missing or aliased paths, and any count other than 149 + 180. It copies or
-reduces JSON and never computes a colour. To move to a newer donor revision,
-change `DONOR_REVISION` and the four input hashes in the script, run it,
-review the diff and the test results, then update this file.
+reduces JSON and never computes a colour.
 
 ## Drift check
 
 `--check` regenerates in memory and exits 1 if a committed file differs. CI
-(`drift` job) fetches the four donor files from raw.githubusercontent.com at
-the revision named in `SOURCE.json` and runs the check. Builds and lookups
-never need the donor.
+(`drift` job) checks the recorded donor files against `SHA256SUMS` and runs the
+check. Builds and lookups never need the donor.
 
 Inside Swift, `ColorCatalog.differences(from:)` compares two catalogues
 exactly (every component bit) and reports missing, unexpected, changed and
@@ -61,8 +56,8 @@ reordered paths. The Swift-Styles client uses it against the original file.
 ## Reference fixtures
 
 `Tests/PaintTests/Fixtures/graphics-design-reference.json` holds values
-computed by running the donor code itself (`Fixtures/GraphicsDesignReference`,
-pinned to `f37d137`): gradient ramps at 101 positions, spatial colours on a
+computed by running the donor code itself (the copy of `f37d137` in
+`Fixtures/GraphicsDesignReference`): gradient ramps at 101 positions, spatial colours on a
 frame, mesh previews on a 21 × 21 grid, four seeded meshes, and the channel of
 all 58 tiles under four bindings at 200 points. Regenerate with
 
@@ -71,4 +66,5 @@ swift run --package-path Fixtures/GraphicsDesignReference generate-reference \
     > Tests/PaintTests/Fixtures/graphics-design-reference.json
 ```
 
-(on Linux this needs `libharfbuzz-dev` for the donor's Typography dependency).
+The copied sources need only Foundation. On Linux the output is byte-identical to
+the fixture.
